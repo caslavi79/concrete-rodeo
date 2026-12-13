@@ -7,6 +7,8 @@ document.addEventListener("click", function (e) {
   var href = a.getAttribute("href") || "";
   if (href.indexOf("mailto:") === 0) {
     gtag("event", "email_click");
+  } else if (href.indexOf("tel:") === 0) {
+    gtag("event", "phone_click");
   } else if (/google\.[^/]*\/maps|maps\.google\.|maps\.apple\./.test(href)) {
     gtag("event", "directions_click");
   } else if (/instagram\.com/.test(href)) {

@@ -175,7 +175,7 @@ main p a, main .stack-note a { text-decoration: underline; text-underline-offset
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  padding: 15px 26px; border-radius: var(--r-pill);
+  padding: 15px 26px; border-radius: var(--r-pill); text-align: center;
   font-family: var(--f-marquee); font-size: var(--fs-lg); letter-spacing: 0.08em;
   text-transform: uppercase; line-height: 1;
   border: 2px solid transparent; cursor: pointer;
@@ -261,9 +261,6 @@ section { position: relative; }
 .badge-magenta { color: var(--neon-magenta); border-color: rgba(255,46,154,.4);  background: rgba(255,46,154,.08); }
 .badge-amber   { color: var(--neon-amber);   border-color: rgba(255,155,47,.4);  background: rgba(255,155,47,.08); }
 
-.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.dot-live { background: var(--success); box-shadow: 0 0 8px var(--success); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
 
 /* =========================================================================
    LANDING PAGE
@@ -295,7 +292,7 @@ section { position: relative; }
   font-size: var(--fs-lg); color: var(--fg-2); }
 .hero-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--s-3);
   justify-content: center; margin-top: var(--s-7); }
-.open-chip { position: relative; z-index: 1; margin-top: var(--s-6); display: inline-flex; align-items: center; gap: 10px;
+.hours-chip { position: relative; z-index: 1; margin-top: var(--s-6); display: inline-flex; align-items: center; min-height: 44px;
   padding: 8px 16px; border-radius: var(--r-pill); background: rgba(54,208,122,.08); border: 1px solid rgba(54,208,122,.35);
   font-family: var(--f-marquee); font-size: var(--fs-base); letter-spacing: 0.12em; text-transform: uppercase; color: var(--success); }
 .scroll-hint { position: absolute; bottom: var(--s-5); left: 50%; transform: translateX(-50%); z-index: 1;
@@ -312,7 +309,7 @@ section { position: relative; }
 .visit-cell .ico { width: 30px; height: 30px; color: var(--neon-cyan); margin-bottom: var(--s-4); }
 .visit-cell h2, .visit-cell h3 { font-family: var(--f-marquee); font-size: var(--fs-xl); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--s-3); }
 .visit-cell p { color: var(--fg-2); font-size: var(--fs-md); }
-.visit-cell .big { font-size: var(--fs-lg); color: var(--fg); }
+.visit-cell .big { font-size: var(--fs-lg); color: var(--fg); overflow-wrap: anywhere; }
 .visit-cell .cta-row { margin-top: var(--s-5); display: flex; gap: var(--s-3); flex-wrap: wrap; }
 .hours-list { list-style: none; padding: 0; margin: 0; }
 .hours-list li { display: flex; justify-content: space-between; gap: var(--s-4); padding: 5px 0; font-size: var(--fs-md); color: var(--fg-2); }
@@ -348,7 +345,7 @@ section { position: relative; }
 }
 .about-sign > * { position: relative; z-index: 1; }
 .about-sign .sign-line { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(46px, 7vw, 84px); line-height: 0.92; }
-.about-sign .sign-sub { font-family: var(--f-marquee); letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-2); font-size: var(--fs-base); }
+.about-sign .sign-sub { max-width: 100%; overflow-wrap: anywhere; font-family: var(--f-marquee); letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-2); font-size: var(--fs-base); }
 
 /* ---------------- THE FLOOR (icon cards) ---------------- */
 .floor { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
@@ -474,6 +471,7 @@ footer.site {
   background: radial-gradient(50% 90% at 50% -10%, rgba(255,46,154,.16), transparent 70%); }
 .page-head > * { position: relative; z-index: 1; }
 .page-head h1 { font-size: clamp(44px, 8vw, 88px); text-transform: uppercase; margin-top: var(--s-3); }
+.page-head > p { padding-inline: var(--gutter); }
 .page-head p { color: var(--fg-2); font-size: var(--fs-lg); max-width: 52ch; margin: var(--s-4) auto 0; }
 
 /* sticky in-page toggle between Events and FAQ */
@@ -553,7 +551,7 @@ footer.site {
     overscroll-behavior-y: contain;
   }
   .mobile-menu a { font-family: var(--f-marquee); font-size: var(--fs-2xl); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; border: 0; }
-  .mobile-menu .btn { width: 100%; }
+  .mobile-menu .btn { width: 100%; color: var(--accent-fg); }
   .section-pad { padding: var(--s-8) 0; }
 
   .visit-grid { grid-template-columns: 1fr; }
@@ -583,7 +581,7 @@ footer.site {
 .guide-copy p + p, .guide-copy ul + p { margin-top: var(--s-5); }
 .guide-copy ul { padding-left: 1.3em; margin-block: var(--s-5); }
 .guide-copy li + li { margin-top: var(--s-3); }
-.guide-copy a { color: var(--neon-cyan); text-decoration: underline; text-underline-offset: .18em; }
+.guide-copy a:not(.btn) { color: var(--neon-cyan); text-decoration: underline; text-underline-offset: .18em; }
 .guide-breadcrumbs { margin-bottom: var(--s-5); color: var(--fg-2); }
 .page-head .help-actions { margin-top: var(--s-6); }
 @media (min-width: 901px) { .ev-strip.guide-links { grid-template-columns: repeat(2,1fr); } }
