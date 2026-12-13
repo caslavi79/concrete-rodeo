@@ -1,0 +1,85 @@
+/* Visitor guides use the venue's existing type, neon colors and spacing. */
+.visitor-guide .page-head { padding-block: var(--s-7); }
+.visitor-guide .page-head h1 { font-size: clamp(32px, 8vw, 80px); line-height: 1.1; }
+.visitor-guide .guide-copy { font-size: var(--fs-md); max-width: 72ch; padding-bottom: var(--s-8); }
+.visitor-guide .guide-copy > section { padding-block: var(--s-7); }
+.visitor-guide .guide-copy > section + section { border-top: 1px solid var(--line-strong); }
+.visitor-guide .guide-copy h2 { font-size: clamp(30px, 6vw, 42px); line-height: 1.12; }
+.visitor-guide .guide-copy h3 { color: var(--neon-amber); font-size: var(--fs-xl); line-height: 1.2; margin: var(--s-6) 0 var(--s-3); }
+.visitor-guide main :is(h1,h2,h3) { text-wrap: balance; overflow-wrap: anywhere; }
+.visitor-guide main :focus-visible { outline: 3px solid var(--neon-cyan); outline-offset: 4px; }
+.visitor-guide main [hidden] { display: none; }
+
+.choice {
+  background: var(--bg-elev); margin-top: var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+}
+.choice[open] { border-color: var(--neon-cyan); }
+.choice summary { cursor: pointer; padding: var(--s-4); font-weight: var(--fw-semibold); }
+.choice summary::marker { color: var(--neon-cyan); }
+.choice p { padding: 0 var(--s-4) var(--s-4); color: var(--fg-2); }
+.night-checks { min-width: 0; margin: var(--s-5) 0; padding: var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-lg); }
+.night-checks legend, .text-planner label, .night-hours caption {
+  color: var(--neon-amber); font: var(--fs-xl)/1.2 var(--f-marquee);
+  letter-spacing: .06em; text-align: left;
+}
+.night-checks label {
+  display: flex; align-items: baseline; gap: var(--s-3);
+  cursor: pointer; min-height: 44px; padding-block: var(--s-2);
+}
+.night-checks input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--neon-cyan); }
+.night-hours { border-collapse: collapse; width: 100%; margin-block: var(--s-5); text-align: left; }
+.night-hours caption { margin-bottom: var(--s-2); }
+.night-hours th, .night-hours td { border-bottom: 1px solid var(--line-strong); padding: var(--s-3) var(--s-1); }
+.night-hours tbody th { font-weight: var(--fw-regular); }
+.night-hours thead { color: var(--fg-2); }
+.text-planner {
+  margin-block: var(--s-6); padding: var(--s-5); border-radius: var(--r-lg);
+  border: 1px solid var(--neon-cyan); background: var(--bg-elev);
+}
+.text-planner select {
+  display: block; width: 100%; min-height: 48px;
+  margin-top: var(--s-3); border-radius: var(--r-sm); border: 1px solid var(--fg-3);
+  padding: var(--s-2); font: inherit; color: var(--fg); background: var(--bg);
+}
+.text-planner output:not(:empty) {
+  display: block; margin-block: var(--s-5); user-select: all; -webkit-user-select: all;
+}
+.text-planner [role="status"]:not(:empty) { margin-top: var(--s-4); color: var(--fg-2); }
+
+@media (max-width: 420px) {
+  .visitor-guide .page-head { padding-block: var(--s-6); }
+  .visitor-guide .page-head p { font-size: var(--fs-md); }
+  .visitor-guide .eyebrow { font-size: var(--fs-base); }
+  .visitor-guide .guide-copy > section { padding-block: var(--s-6); }
+  .text-planner { padding: var(--s-4); }
+  .night-hours { font-size: var(--fs-base); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.print-fields { display: none; }
+.print-hint { color: var(--fg-2); font-size: var(--fs-base); }
+@media print {
+  .print-hint { display: none; }
+  .print-fields { display: block; margin-block: 12pt; }
+  .print-fields p { display: flex; align-items: baseline; gap: 8pt; }
+  .print-fields p::after { content: ""; flex: 1; border-bottom: 1px solid black; }
+
+  .visitor-guide, .visitor-guide * {
+    background: white !important; color: black !important;
+    text-shadow: none !important; box-shadow: none !important;
+  }
+  .visitor-guide::before, .visitor-guide::after, .visitor-guide .nav,
+  .visitor-guide footer, .visitor-guide .neon-rule, .visitor-guide .help-actions,
+  .visitor-guide .guide-breadcrumbs, .visitor-guide .guide-copy section:not(.takeaway),
+  .text-planner select, .text-planner button, .text-planner label, .text-planner [role="status"] { display: none; }
+  .visitor-guide .page-head, .visitor-guide .guide-copy > section { padding-block: 4pt; }
+  .visitor-guide .guide-copy { padding-bottom: 0; max-width: none; }
+  .visitor-guide .guide-copy, .visitor-guide .page-head p { font-size: 11pt; }
+  .visitor-guide .page-head h1 { font-size: 22pt; }
+  .visitor-guide .guide-copy h2 { font-size: 17pt; margin: 10pt 0; }
+  .night-checks label { min-height: 0; }
+  .text-planner { border: 0; padding: 0; margin-block: 8pt; }
+  .text-planner output:not(:empty) { margin-block: 6pt; border-left: 2pt solid black; padding-left: 10pt; }
+}

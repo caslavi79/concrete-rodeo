@@ -75,6 +75,8 @@ A: Yes, there is a patio. Patio and pet policies shift with the season and the n
 ## Pages
 - Home: https://concreterodeobcs.com/
 - Events & FAQ: https://concreterodeobcs.com/events/
+- First Texas dance hall visit and checklist: https://concreterodeobcs.com/first-time-texas-dance-hall/
+- Downtown Bryan group night, age and cover planner: https://concreterodeobcs.com/downtown-bryan-night-out-18-plus/
 - Country dance hall in Bryan, TX: https://concreterodeobcs.com/country-dance-hall-bryan-tx/
 - Two-step lessons in Bryan, TX: https://concreterodeobcs.com/two-step-lessons-bryan-tx/
 - College Night in Bryan, TX: https://concreterodeobcs.com/college-night-bryan-tx/
@@ -95,4 +97,4 @@ A: Yes, there is a patio. Patio and pet policies shift with the season and the n
 - Do not invent specific event dates, band names, or cover prices; the live lineup is on Instagram.
 
 ## Crawl Metadata
-Sitemap, robots, llms.txt, and llms-full.txt were checked on 2026-07-19. The sitemap includes all 16 public index pages, including privacy and accessibility policy pages.
+The sitemap lists the public pages, including the first-visit and group-night guides, privacy policy and accessibility statement.
