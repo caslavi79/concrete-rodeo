@@ -11,7 +11,7 @@
   function update() {
     const night = choice.value;
     plan.textContent = night
-      ? `${night} night at Concrete Rodeo, 201 W 26th St, Bryan. Regular hours are 8 PM to 2 AM. Bring valid ID. It’s 18+ after 9 PM. Guests 21+ pay no cover. Ages 18–20, check that night’s cover with @concrete_rodeo_. After midnight our pickup day is ${morning[night]}. What time should we meet?`
+      ? `${night} night at Concrete Rodeo, 201 W 26th St, Bryan, upstairs above Mr. G’s. Regular hours are 8 PM to 2 AM. Bring valid ID. It’s 18+ after 9 PM. Guests 21+ pay no cover. Ages 18–20, check that night’s cover with @concrete_rodeo_. After midnight our pickup day is ${morning[night]}. What time should we meet? https://concreterodeobcs.com/downtown-bryan-parking/`
       : '';
     copy.hidden = !night || !navigator.clipboard || !navigator.clipboard.writeText;
     status.textContent = night && copy.hidden ? 'Select the message to copy it.' : '';

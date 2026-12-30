@@ -1,0 +1,66 @@
+/* The guide stays readable before the calendar and copy controls initialize. */
+.night-page .page-head p { max-width: 49ch; }
+.night-page .page-head .btn, .event-head .btn, .meet-controls .btn {
+  min-height: 46px; max-width: 100%; line-height: 1.15; text-wrap: balance;
+}
+.night-page .help-actions { row-gap: .8rem; }
+.night-page .byline { font-size: .95rem; color: var(--fg-3); }
+.night-page .guide-copy > section { scroll-margin-top: .75rem; }
+.night-page .guide-copy h2 { text-wrap: balance; }
+.night-page .guide-copy p { line-height: 1.62; }
+.meet-point, .festival-dates {
+  padding: clamp(1rem, 4vw, 1.65rem); margin-block: 1.5rem;
+  background: var(--bg-elev); border-radius: var(--r-lg); border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--neon-amber);
+}
+.meet-point > strong, .festival-next, .time-plan strong {
+  font: var(--fs-xl)/1.15 var(--f-marquee); letter-spacing: .05em; color: var(--neon-amber);
+}
+.meet-point [data-place] { margin-top: .6rem; }
+.meet-controls { display: flex; flex-wrap: wrap; gap: .85rem; align-items: center; margin-top: 1.25rem; }
+.copy-result:not(:empty) { margin-top: .9rem; font-size: 1rem; color: var(--neon-cyan); }
+.night-page .festival-next { margin: 0; line-height: 1.1; }
+.night-page .calendar-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(7rem,100%),1fr)); padding: 0; list-style: none; gap: .5rem; margin: 1rem 0 0; }
+.night-page .calendar-list li {
+  display: block; background: var(--bg); color: var(--fg); padding: .55rem .2rem; border: 1px solid var(--line-strong);
+  border-radius: var(--r-md); text-align: center; margin: 0; font-variant-numeric: tabular-nums;
+}
+.night-page .calendar-list .is-next { border-color: var(--neon-amber); color: var(--neon-amber); font-weight: 700; }
+.time-plan { list-style: none; margin: 1.75rem 0; padding-left: 0; }
+.time-plan li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding-block: .85rem; border-top: 1px solid var(--line-strong); }
+.time-plan li+li { margin-top: 0; }
+.time-plan strong { color: var(--neon-cyan); }
+.room-rows { margin: 1.6rem 0; }
+.night-page .room-rows a {
+  display: grid; grid-template-columns: 1fr auto; gap: .25rem .8rem; align-items: baseline;
+  padding: 1.05rem 0; color: var(--fg); border-top: 1px solid var(--line-strong); border-bottom: 0; text-decoration: none;
+}
+.room-rows span { text-align: right; grid-column: 2; grid-row: 1; color: var(--neon-amber); }
+.room-rows strong { font: var(--fs-xl)/1.1 var(--f-marquee); letter-spacing: .045em; color: var(--neon-cyan); text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.room-rows a:hover strong { color: white; }
+.room-rows small { grid-column: 1 / -1; color: var(--fg-2); font-size: 1rem; }
+@media (max-width: 430px) {
+  .night-page .meet-controls .btn { width: 100%; }
+  .night-page .calendar-list { grid-template-columns: repeat(3,1fr); font-size: 1rem; }
+  .time-plan li { grid-template-columns: 1fr; gap: .5rem; }
+  .night-page .room-rows a { grid-template-columns: 1fr; }
+  .room-rows span { grid-column: 1; grid-row: 2; text-align: left; }
+}
+@media print {
+  .night-page .guide-copy > section:not(.takeaway) { display: block; }
+  .night-page .meet-controls, .night-page .copy-result { display: none; }
+  .night-page h2 { break-after: avoid; }
+  .meet-point, .calendar-list, .time-plan li, .room-rows a { break-inside: avoid; }
+  .night-page .calendar-list { grid-template-columns: repeat(6,1fr); }
+}
+
+.night-page .guide-copy a { overflow-wrap: anywhere; }
+.night-page .time-plan { padding-left: 0; }
+.night-page .time-plan strong { font-size: 1.35rem; }
+.night-page [data-ceremony] input {
+  display: block; max-width: 100%; margin-block: .8rem; color-scheme: dark;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--neon-cyan);
+  border-radius: var(--r-sm); font: inherit; padding: .55rem .9rem; min-height: 48px;
+}
+.night-page [data-ceremony] output { color: var(--neon-amber); font-weight: 600; }
+@media print { .night-page [data-ceremony] { display:none; } }

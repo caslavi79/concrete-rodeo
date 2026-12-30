@@ -1,6 +1,6 @@
 /* =========================================================================
    Concrete Rodeo — shared front-end behavior. Vanilla JS, no dependencies.
-   Nav, FAQ accordion, event filtering, scroll reveal, Events/FAQ sub-tabs.
+   Nav, FAQ accordion, event filtering, scroll reveal, Events/Guides/FAQ sub-tabs.
    ========================================================================= */
 (function () {
   "use strict";
@@ -75,16 +75,31 @@
     var tabs = document.querySelectorAll(".subtab");
     var events = document.getElementById("events");
     var faq = document.getElementById("faq");
+    var guides = document.getElementById("guides");
     if (!tabs.length || !events || !faq) return;
     function setActive(id) {
       tabs.forEach(function (t) {
-        t.classList.toggle("active", t.getAttribute("data-sub") === id);
+        var active = t.getAttribute("data-sub") === id;
+        t.classList.toggle("active", active);
+        if (active) t.setAttribute("aria-current", "location");
+        else t.removeAttribute("aria-current");
       });
     }
-    window.addEventListener("scroll", function () {
-      var line = window.scrollY + window.innerHeight * 0.35;
-      setActive(line >= faq.offsetTop ? "faq" : "events");
-    }, { passive: true });
+    var current;
+    function update() {
+      var bar = tabs[0].parentElement.getBoundingClientRect();
+      var line = Math.max(window.innerHeight * 0.35, bar.height + 100);
+      var id = faq.getBoundingClientRect().top <= line ? "faq" :
+        guides && guides.getBoundingClientRect().top <= line ? "guides" : "events";
+      if (id !== current) {
+        current = id;
+        setActive(id);
+      }
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("pageshow", update);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
