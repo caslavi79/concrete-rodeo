@@ -113,6 +113,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/style.css?v=20261230b" />
+<style>
+  .hero .lede a, .visit-cell .party-links a, .date-check a { color: var(--neon-cyan); text-decoration: underline; text-underline-offset: .18em; }
+  .hero .lede a { white-space: nowrap; }
+  .visit-cell .btn { min-height: 44px; }
+  .visit-cell[data-meet] .cta-row { margin-top: var(--s-2); }
+  .visit-cell[data-meet] .btn { padding-inline: 15px; }
+  .visit-cell [data-copy][hidden] { display: none; }
+  .visit-cell [role="status"]:not(:empty) { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--neon-cyan); }
+  .visit-cell .party-links { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--fg-2); }
+  .date-check { margin-top: var(--s-4); max-width: 61ch; color: var(--fg-2); }
+</style>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLSGSDFPET"></script>
@@ -165,7 +176,7 @@
   <img class="hero-logo flicker" src="/assets/concrete-rodeo-logo.png" alt="Concrete Rodeo" width="702" height="525">
   <span class="eyebrow hero-eyebrow">Downtown Bryan, Texas</span>
   <h1 class="display">Loud Nights<span class="l2 neon-amber">On The Concrete</span></h1>
-  <p class="lede">Two-step upstairs at 201 W 26th Street. Bring your ID. It’s 18+ after 9 PM and there’s no cover for guests 21+.</p>
+  <p class="lede">Two-step upstairs at 201 W 26th Street. Bring your ID. It’s <a href="/downtown-bryan-night-out-18-plus/" data-guide>18+ after 9 PM</a> and there’s no cover for guests 21+.</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Concrete+Rodeo+201+W+26th+St+Bryan+TX+77803&amp;destination_place_id=ChIJ4-aONQCBRoYRdoF-eIj52J8" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -180,15 +191,17 @@
 <!-- ============ VISIT / PRIMARY CTA ============ -->
 <section class="visit" id="visit">
   <div class="visit-grid">
-    <div class="visit-cell">
+    <div class="visit-cell" data-meet>
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       <h2>Find Us</h2>
       <p class="big">201 W 26th Street<br>Bryan, TX 77803</p>
-      <p style="margin-top:var(--s-2); font-size:var(--fs-sm); color:var(--fg-3);">Upstairs above Mr. G’s Pizzeria, in the old 3rd Floor Cantina.<br><a class="arrival-link" data-guide href="/downtown-bryan-parking/">Parking, garage pin &amp; drop-off</a></p>
+      <span hidden data-place>Concrete Rodeo, upstairs above Mr. G’s Pizzeria. 201 W 26th St, Bryan, TX 77803.</span>
+      <p style="margin-top:var(--s-2); font-size:var(--fs-sm); color:var(--fg-3);">Upstairs above Mr. G’s Pizzeria, in the old 3rd Floor Cantina.<br><a class="arrival-link" data-guide href="/downtown-bryan-parking/">Parking &amp; drop-off</a> · <a class="arrival-link" href="https://www.google.com/maps/search/?api=1&amp;query=Concrete+Rodeo+201+W+26th+St+Bryan+TX+77803&amp;query_place_id=ChIJ4-aONQCBRoYRdoF-eIj52J8" target="_blank" rel="noopener">Google &amp; Reviews</a></p>
       <div class="cta-row">
         <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Concrete+Rodeo+201+W+26th+St+Bryan+TX+77803&amp;destination_place_id=ChIJ4-aONQCBRoYRdoF-eIj52J8" target="_blank" rel="noopener">Directions</a>
-        <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Concrete+Rodeo+201+W+26th+St+Bryan+TX+77803&amp;query_place_id=ChIJ4-aONQCBRoYRdoF-eIj52J8" target="_blank" rel="noopener">Google &amp; Reviews</a>
+        <button type="button" class="btn btn-cyan btn-sm" data-copy hidden>Copy address &amp; pin</button>
       </div>
+      <p role="status"></p>
     </div>
     <div class="visit-cell">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -203,7 +216,7 @@
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/></svg>
       <h2>Holler At Us</h2>
       <p class="big"><a href="mailto:concreterodeobryan@gmail.com" style="border:0;">concreterodeobryan@gmail.com</a></p>
-      <p style="margin-top:var(--s-2); font-size:var(--fs-sm); color:var(--fg-3);">Planning a party or a buyout? Email us your date and guest count.</p>
+      <p class="party-links">Planning a <a href="/birthday-party-downtown-bryan/" data-guide>birthday</a> or an <a href="/texas-am-graduation-party-bryan/" data-guide>A&amp;M graduation party</a>? Send us your date and headcount.</p>
       <div class="cta-row">
         <a class="btn btn-cyan btn-sm" href="/private-events-downtown-bryan/">Plan a Private Event</a>
         <a class="btn btn-ghost btn-sm" href="tel:+12818321482">Call (281) 832-1482</a>
@@ -279,34 +292,35 @@
   <div class="container">
     <div class="sec-head reveal" style="display:flex; justify-content:space-between; align-items:flex-end; max-width:none; gap:var(--s-5); flex-wrap:wrap;">
       <div>
-        <span class="eyebrow" style="color:var(--neon-magenta);">On the calendar</span>
-        <h2>This Week At The Rodeo</h2>
+        <span class="eyebrow" style="color:var(--neon-magenta);">Music &amp; dancing</span>
+        <h2>Pick your night</h2>
+        <p class="date-check">Looking for a specific band, DJ or lesson? Check <a href="https://instagram.com/concrete_rodeo_" target="_blank" rel="noopener">this week’s posts</a> or <a href="tel:+12818321482">call the hall</a> for the date and start time.</p>
       </div>
       <a class="btn btn-cyan btn-sm" href="/events/">See All Events</a>
     </div>
     <div class="ev-strip">
       <a class="ev-card card ticket tk-special reveal" href="/college-night-bryan-tx/">
         <div class="body">
-          <span class="ev-date">Weekly · 18+</span>
-          <h3>College Night: $1 Wells</h3>
-          <p>Guests 21+ with a valid college ID get $1 well drinks all night and pay no cover. 18+ after 9.</p>
-          <span class="more">Details →</span>
+          <span class="ev-date">College ID · 21+ special</span>
+          <h3>College Night</h3>
+          <p>Guests 21+ with a valid college ID get $1 wells on College Night. Everyone 21+ gets in free with valid ID.</p>
+          <span class="more">What ID to bring →</span>
         </div>
       </a>
       <a class="ev-card card ticket tk-live reveal" href="/live-music-downtown-bryan/">
         <div class="body">
-          <span class="ev-date">Weekends · Live</span>
+          <span class="ev-date">Live music</span>
           <h3>Live Bands On The Concrete</h3>
-          <p>Real country and dance-floor bands most weekends. Two-step lessons to start the night.</p>
-          <span class="more">Details →</span>
+          <p>Coming for a band? Send your friends the set time. Learning to two-step first? Check when the lesson starts.</p>
+          <span class="more">Bands &amp; lessons →</span>
         </div>
       </a>
       <a class="ev-card card ticket tk-dj reveal" href="/dj-nights-downtown-bryan/">
         <div class="body">
           <span class="ev-date">Late · DJ Nights</span>
-          <h3>Neon Nights w/ The DJs</h3>
-          <p>Country-to-club crossover till close. Dress to sweat. Check the date before heading over.</p>
-          <span class="more">Details →</span>
+          <h3>DJ Nights</h3>
+          <p>A band can play the first set. If you’re here for the DJ, check the changeover before you pick a time to meet.</p>
+          <span class="more">When to show up →</span>
         </div>
       </a>
     </div>
@@ -362,6 +376,7 @@
 </footer>
 
 <script src="/app.js"></script>
+<script src="/night-out.js"></script>
 <script src="/track.js?v=20261230b"></script>
 </body>
 </html>
