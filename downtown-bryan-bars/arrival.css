@@ -1,0 +1,61 @@
+/* Only the Downtown Bryan comparison loads these controls. */
+#arrival {
+  margin-top: 1.25rem;
+  padding: clamp(.85rem, 3vw, 1.3rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+  color-scheme: dark;
+}
+.arrival-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .85rem;
+}
+.arrival-tools label { min-width: 0; font-weight: 600; font-size: 1rem; }
+.arrival-tools select, .arrival-tools input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: .35rem;
+  min-height: 48px;
+  padding: .55em .75em;
+  color: var(--fg);
+  background: var(--bg);
+  font: inherit;
+  font-weight: 500;
+  border: 1px solid var(--fg-3);
+  border-radius: var(--r-sm);
+}
+#bryan-time { min-height: 48px; line-height: 1.1; white-space: normal; }
+#arrival p { margin: .8rem 0 0; color: var(--fg-2); font-size: 1rem; line-height: 1.45; }
+#arrival-status { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+#arrival:not([hidden]) + .room-rows { margin-top: 1rem; }
+#arrival:not([hidden]) + .room-rows .example { display: none; }
+.room-rows [data-hours]:not(:empty)::before { content: " · "; color: var(--fg-3); }
+.room-rows [data-hours] { color: var(--fg); font-weight: 600; }
+.room-rows [data-open="true"] [data-hours] { color: var(--neon-cyan); }
+@media (max-width: 640px) {
+  .arrival-tools { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+  #bryan-time { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+  .arrival-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
+  .arrival-tools input, .arrival-tools select { padding-inline: .4rem; }
+  .night-page #pick .room-rows a { padding-block: .75rem; }
+  #arrival p { font-size: .94rem; }
+  .night-page .page-head .byline { font-size: .9rem; text-wrap: balance; }
+  .night-page .page-head .byline time { white-space: nowrap; }
+}
+@media (min-width: 354px) and (max-width: 430px) {
+  .night-page #pick .room-rows a { grid-template-columns: 1fr auto; }
+  #pick .room-rows span { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 359px) {
+  .arrival-tools { grid-template-columns: minmax(0,1fr); }
+}
+@media print {
+  #pick #arrival, .room-rows [data-hours] { display: none; }
+  #pick #arrival + .room-rows .example { display: inline; }
+}
